@@ -1,0 +1,11 @@
+## BeanDefinition
+- 빈 설정 메타정보 
+- XML 을 읽어서 BeanDefinition을 만든다
+- Java 코드를 읽어서 BeanDefinition을 만든다
+- 스프링 컨테이너는 자바코드인지, XML 인지 몰라도 된다. 오직 BeanDefinition만 알면 된다.
+- 스프링 컨테이너는 이 메타정보를 기반으로 스프링 빈을 생성한다.
+- `AnnotationConfigApplicationContext` 는 `AnnotatedBeanDefinitionReader` 를 사용해서 `AppConfig.class` 를 읽고 `BeanDefinition`을 생성한다.
+- `GenericXmlApplicationContext` 는 `XmlBeanDefinitionReader` 를 사용해서 `appConfig.xml` 설정정보를 읽고 `BeanDefinition`을 생성한다.
+- 새로운 형식의 설정 정보가 추가되면, `xxxBeanDefinitionReader`를 만들어서 `BeanDefinition`을 생성하면 된다.
+- BeanDefinition을 직접 생성해서 스프링 컨테이너에 등록할 수 도 있다.
+- 하지만 실무에서 BeanDefinition을 직접 정의하거나 사용할 일은 거의 없다.
